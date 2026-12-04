@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.learngraph'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+def neo4jVersion = '2025.10.1'
+
+dependencies {
+    compileOnly "org.neo4j:neo4j:${neo4jVersion}"
+    testImplementation "org.neo4j.test:neo4j-harness:${neo4jVersion}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-parameters']
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
